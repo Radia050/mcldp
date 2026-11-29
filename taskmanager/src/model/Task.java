@@ -1,5 +1,6 @@
 package model;
 
+
 import java.time.LocalDate;
 
 /** A task. Created through its Builder (CREATIONAL pattern: Builder). */
@@ -18,6 +19,7 @@ public class Task {
         this.description = b.description;
         this.priority = b.priority;
         this.dueDate = b.dueDate;
+        this.done = false;
     }
 
     void setId(int id) { this.id = id; }          // package-private: only TaskModel assigns ids

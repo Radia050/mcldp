@@ -3,6 +3,9 @@ package controller;
 import model.Task;
 import model.TaskModel;
 import model.export.PdfExporterAdapter;
+import model.sort.AlphabeticalSortStrategy;
+import model.sort.DueDateSortStrategy;
+import model.sort.PrioritySortStrategy;
 import view.ConsoleView;
 import java.time.LocalDate;
 
@@ -28,6 +31,9 @@ public class TaskController {
                     case "2": model.completeTask(Integer.parseInt(view.ask("Task id"))); break;
                     case "3": model.deleteTask(Integer.parseInt(view.ask("Task id"))); break;
                     case "4": model.export(new PdfExporterAdapter(), "tasks_report.pdf.txt"); break;
+                    case "5": view.showTasks("Tasks sorted by priority", model.getTasks(new PrioritySortStrategy())); break;
+                    case "6": view.showTasks("Tasks sorted by due date", model.getTasks(new DueDateSortStrategy())); break;
+                    case "7": view.showTasks("Tasks sorted alphabetically", model.getTasks(new AlphabeticalSortStrategy())); break;
                     default: view.showMessage("Unknown choice");
                 }
             } catch (Exception e) {

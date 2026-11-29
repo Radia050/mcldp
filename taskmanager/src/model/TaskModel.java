@@ -1,6 +1,7 @@
 package model;
 
 import model.export.TaskExporter;
+import model.sort.sortStrategy;
 import java.io.IOException;
 import java.util.*;
 
@@ -34,6 +35,10 @@ public class TaskModel {
     }
 
     public List<Task> getTasks() { return Collections.unmodifiableList(new ArrayList<>(tasks)); }
+
+    public List<Task> getTasks(sortStrategy strategy) {
+        return strategy.sort(getTasks());
+    }
 
     /** The model only knows the TaskExporter interface (STRUCTURAL pattern: Adapter is behind it). */
     public void export(TaskExporter exporter, String path) throws IOException {
